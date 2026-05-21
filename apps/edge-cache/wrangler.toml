@@ -1,0 +1,36 @@
+name = "procentric-edge-cache"
+main = "src/index.ts"
+compatibility_date = "2024-09-09"
+compatibility_flags = ["nodejs_compat"]
+
+[[r2_buckets]]
+binding = "EPK_BUCKET"
+bucket_name = "procentric-epk-artifacts"
+
+[[r2_buckets]]
+binding = "IPK_BUCKET"
+bucket_name = "procentric-ipk-bundles"
+
+[[r2_buckets]]
+binding = "FTG_BUCKET"
+bucket_name = "procentric-ftg-tll-configs"
+
+[[kv_namespaces]]
+binding = "CAMPAIGN_PINS"
+id = "ec5b9f8e34a04c1aab6f17deadbeef00"
+
+[[kv_namespaces]]
+binding = "PROIDIOM_BLOCKS"
+id = "a91c2f0db84e4d33ae772ffedfacefade"
+
+[[durable_objects.bindings]]
+name = "SI_HANDSHAKE_ROUTER"
+class_name = "ChannelRouter"
+
+[[migrations]]
+tag = "v2"
+new_classes = ["ChannelRouter"]
+
+[vars]
+PROCENTRIC_REGION = "auto"
+ARTIFACT_SIGNING_KEY = "set-in-secrets"

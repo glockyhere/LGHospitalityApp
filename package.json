@@ -1,0 +1,23 @@
+{
+  "name": "procentric-cloud",
+  "version": "2.4.0-rc3",
+  "private": true,
+  "description": "Pro:Centric Cloud — multi-tenant SaaS for centralized management of LG Pro:Centric hospitality TV fleets across hotels, cruise ships, and care facilities. Handles .epk firmware OTA orchestration, IPK channel app deployment, RF/IP channel map (FTG) distribution, Pro:Idiom CAS key rotation, EZ-Manager bulk onboarding, CCMS bridging, and webOS Hospitality telemetry ingest.",
+  "packageManager": "pnpm@9.7.1",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "deploy:staging": "turbo run deploy --filter=...[origin/staging]",
+    "migrate": "pnpm --filter @procentric/ota-orchestrator run migrate"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.9",
+    "typescript": "^5.6.2",
+    "@procentric/eslint-config": "workspace:*"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

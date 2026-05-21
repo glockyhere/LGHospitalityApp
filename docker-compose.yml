@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: procentric
+      POSTGRES_PASSWORD: procentric
+      POSTGRES_DB: procentric
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    ports: ["8123:8123", "9000:9000"]
+    volumes: ["chdata:/var/lib/clickhouse"]
+
+  ota-orchestrator:
+    build: { context: ., dockerfile: services/ota-orchestrator/Dockerfile }
+    depends_on: [postgres, redis]
+    env_file: .env
+    ports: ["7301:7301"]
+
+  tenancy:
+    build: { context: ., dockerfile: services/tenancy/Dockerfile }
+    depends_on: [postgres]
+    env_file: .env
+    ports: ["7302:7302"]
+
+  telemetry-ingest:
+    build: { context: ., dockerfile: services/telemetry-ingest/Dockerfile }
+    depends_on: [clickhouse, redis]
+    env_file: .env
+    ports: ["7303:7303"]
+
+  console:
+    build: { context: ., dockerfile: apps/console/Dockerfile }
+    depends_on: [ota-orchestrator, tenancy, telemetry-ingest]
+    env_file: .env
+    ports: ["4100:4100"]
+
+volumes:
+  pgdata:
+  chdata:

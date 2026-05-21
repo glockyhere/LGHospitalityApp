@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tenancy
+  namespace: procentric-cloud
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: tenancy } }
+  template:
+    metadata: { labels: { app: tenancy } }
+    spec:
+      containers:
+        - name: tenancy
+          image: registry.procentric.cloud/tenancy:2.4.0-rc3
+          ports: [{ containerPort: 7302, name: http }]
+          env:
+            - { name: PG_DSN, valueFrom: { secretKeyRef: { name: tenancy-pg, key: dsn } } }
+            - { name: STRIPE_KEY, valueFrom: { secretKeyRef: { name: stripe, key: secret_key } } }
+            - { name: TENANT_FINGERPRINT_SALT, valueFrom: { secretKeyRef: { name: tenancy, key: tenant_fingerprint_salt } } }

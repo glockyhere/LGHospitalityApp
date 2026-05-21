@@ -1,0 +1,14 @@
+{
+  "name": "@procentric/protocol",
+  "version": "2.4.0-rc3",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@procentric/schemas": "workspace:*",
+    "cbor-x": "1.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2"
+  }
+}
